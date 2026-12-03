@@ -109,7 +109,7 @@
   <header>
     <div class="eyebrow">10man · <span id="date"></span></div>
     <h1>Your moment,<br><em>ready to keep.</em></h1>
-    <p class="sub">เลือกช็อตและจังหวะที่ชอบ แล้วบันทึกเก็บไว้ได้เลย</p>
+    <p class="sub">เลือกจังหวะที่ชอบ แล้วบันทึกเก็บไว้ได้เลย</p>
   </header>
 
   <div class="seg" role="tablist" id="seg">
@@ -218,6 +218,10 @@
     options.push({ key: tag, label: labels[i], url, sprite: !!sprite,
       file: '10man-' + baseId + '-' + tag, btn: i === 0 ? 'บันทึกทั้งแถบ' : 'บันทึก' + labels[i] });
   }
+
+  // show only the full strip (shot picker removed)
+  options.splice(1);
+  if (options[0]) options[0].btn = 'บันทึกรูปนี้';
 
   if (!options.length && !data.video && !data.gif) {
     loader.hidden = true; view.hidden = true; $('empty').hidden = false;
@@ -331,7 +335,7 @@
     };
     thumbs.appendChild(b);
   });
-  if (options.length < 2) $('picker').hidden = true;
+  $('picker').hidden = true;
   $('pickCount').textContent = options.length + ' แบบ';
   if (current) showOption(current);
 
