@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d">
-<title>Your Photo Booth Moment</title>
+<title>DRIPTY BOOTH · Your moment</title>
+<meta property="og:title" content="DRIPTY BOOTH">
+<meta property="og:description" content="บันทึกรูปและวิดีโอของคุณจาก DRIPTY BOOTH">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -86,6 +88,7 @@
   .expire[hidden]{display:none}
   footer{margin-top:28px;text-align:center;font-size:11px;letter-spacing:.2em;color:rgba(244,242,238,.3);text-transform:uppercase}
 
+  footer .brand{display:inline-block;margin-top:8px;font-size:13px;letter-spacing:.42em;color:rgba(244,242,238,.55);font-weight:600}
   .empty{text-align:center;color:var(--muted);font-size:14px;line-height:1.7;padding:30px 10px}
   .toast{
     position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
@@ -99,7 +102,7 @@
 <body>
 <main class="wrap">
   <header>
-    <div class="eyebrow">Photo Booth · <span id="date"></span></div>
+    <div class="eyebrow">DRIPTY BOOTH · <span id="date"></span></div>
     <h1>Your moment,<br><em>ready to keep.</em></h1>
     <p class="sub">บันทึกรูปและวิดีโอของคุณเก็บไว้ได้เลย</p>
   </header>
@@ -111,7 +114,7 @@
 
   <section class="stage" id="stage">
     <div class="loader" id="loader"></div>
-    <img class="media" id="photo" alt="Your photo booth strip">
+    <img class="media" id="photo" alt="Your DRIPTY BOOTH photo strip">
     <video class="media" id="video" playsinline muted loop autoplay preload="auto" hidden></video>
     <div class="empty" id="novideo" hidden>ตัวอย่างวิดีโอเปิดในเบราว์เซอร์นี้ไม่ได้<br>แต่กด “บันทึกวิดีโอ” ด้านล่างได้ตามปกติ</div>
     <div class="empty" id="empty" hidden>ไม่พบไฟล์ของคุณ<br>ลองสแกน QR ที่บูธอีกครั้งนะครับ</div>
@@ -130,7 +133,7 @@
 
   <p class="expire" id="expire" hidden>ลิงก์นี้ใช้ได้ชั่วคราว กรุณาบันทึกไฟล์ภายใน 1 ชั่วโมง</p>
   <p class="hint" id="hint">iPhone: กด “บันทึก” แล้วเลือก <b>บันทึกภาพ / Save Video</b><br>ถ้าไม่ขึ้น ให้กดค้างที่รูปแล้วเลือก “เพิ่มไปยังรูปภาพ”</p>
-  <footer>Thank you for visiting</footer>
+  <footer>Thank you for visiting<br><span class="brand">DRIPTY BOOTH</span></footer>
 </main>
 <div class="toast" id="toast"></div>
 
@@ -143,7 +146,7 @@
     photoUrl = 'data:image/svg+xml;utf8,' + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="900"><rect width="300" height="900" fill="#d9d4cc"/>' +
       [12, 276, 540].map(y => '<rect x="12" y="' + y + '" width="276" height="250" fill="#2a2a2e"/>').join('') +
-      '<text x="150" y="860" font-family="Georgia" font-size="22" text-anchor="middle" fill="#2a2a2e">PHOTO BOOTH</text></svg>');
+      '<text x="150" y="860" font-family="Georgia" font-size="22" text-anchor="middle" fill="#2a2a2e">DRIPTY BOOTH</text></svg>');
   }
   const $ = id => document.getElementById(id);
   const photo = $('photo'), video = $('video'), loader = $('loader');
@@ -196,7 +199,7 @@
     if (blob) {
       const file = new File([blob], filename, { type: mime });
       if (navigator.canShare && navigator.canShare({ files: [file] }) && /iphone|ipad|android/i.test(navigator.userAgent)) {
-        try { await navigator.share({ files: [file], title: 'Photo Booth' }); return; }
+        try { await navigator.share({ files: [file], title: 'DRIPTY BOOTH' }); return; }
         catch (e) { if (e.name === 'AbortError') return; }
       }
       const a = document.createElement('a');
@@ -210,8 +213,8 @@
     window.open(url, '_blank') || (location.href = url);
     showToast(key === 'photo' ? 'กดค้างที่รูปเพื่อบันทึก' : 'กดปุ่มแชร์เพื่อบันทึกวิดีโอ');
   }
-  $('dlPhoto').onclick = () => save('photo', photoUrl, 'photobooth-' + id + '.jpg', 'image/jpeg');
-  $('dlVideo').onclick = () => save('video', videoUrl, 'photobooth-' + id + '.mp4', 'video/mp4');
+  $('dlPhoto').onclick = () => save('photo', photoUrl, 'dripty-booth-' + id + '.jpg', 'image/jpeg');
+  $('dlVideo').onclick = () => save('video', videoUrl, 'dripty-booth-' + id + '.mp4', 'video/mp4');
 })();
 </script>
 </body>
