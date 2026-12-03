@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>Your Photo Booth Moment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0d; --card:#141417; --line:rgba(255,255,255,.09);
+    --text:#f4f2ee; --muted:rgba(244,242,238,.58); --white:#ffffff; --ink:#0b0b0d;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text)}
+  body{
+    font-family:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+    min-height:100svh;-webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(255,255,255,.08), transparent 60%),
+      var(--bg);
+  }
+  .wrap{max-width:440px;margin:0 auto;padding:28px 20px calc(36px + env(safe-area-inset-bottom))}
+  header{text-align:center;margin-bottom:22px}
+  .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+  h1{
+    font-family:"Instrument Serif",serif;font-weight:400;
+    font-size:40px;line-height:1.05;margin-top:10px;letter-spacing:-.01em
+  }
+  h1 em{font-style:italic;color:var(--muted)}
+  .sub{margin-top:10px;color:var(--muted);font-size:14px}
+
+  .seg{
+    display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 auto 16px;
+    background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;max-width:260px
+  }
+  .seg button{
+    appearance:none;border:0;background:transparent;color:var(--muted);
+    font:500 14px/1 inherit;font-family:inherit;padding:11px 0;border-radius:999px;cursor:pointer;
+    transition:background .25s,color .25s
+  }
+  .seg button[aria-selected="true"]{background:var(--white);color:var(--ink)}
+
+  .stage{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;display:flex;justify-content:center;align-items:center;min-height:420px;overflow:hidden
+  }
+  .stage::before{
+    content:"";position:absolute;inset:-40%;
+    background:radial-gradient(closest-side, rgba(255,255,255,.07), transparent);
+    pointer-events:none
+  }
+  .media{
+    position:relative;display:block;max-width:100%;max-height:62svh;border-radius:10px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.06);
+    opacity:0;transform:translateY(8px) scale(.985);transition:opacity .5s ease,transform .5s ease
+  }
+  .media.ready{opacity:1;transform:none}
+  .media[hidden]{display:none}
+  .loader{position:absolute;width:28px;height:28px;border-radius:50%;
+    border:2px solid rgba(255,255,255,.15);border-top-color:#fff;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .actions{display:grid;gap:10px;margin-top:18px}
+  .btn{
+    appearance:none;border:0;cursor:pointer;width:100%;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    font:600 16px/1 inherit;font-family:inherit;padding:18px 20px;border-radius:999px;
+    transition:transform .15s ease, opacity .2s, background .2s
+  }
+  .btn:active{transform:scale(.98)}
+  .btn svg{width:19px;height:19px;flex:none}
+  .btn-primary{background:var(--white);color:var(--ink)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.22)}
+  .btn[disabled]{opacity:.35;pointer-events:none}
+  .btn .small{font-weight:400;opacity:.55;font-size:13px}
+
+  .hint{margin-top:16px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.6}
+  .expire{
+    margin-top:14px;font-size:12.5px;text-align:center;color:#f4d9a6;
+    background:rgba(244,217,166,.08);border:1px solid rgba(244,217,166,.18);border-radius:14px;padding:10px 12px
+  }
+  .expire[hidden]{display:none}
+  footer{margin-top:28px;text-align:center;font-size:11px;letter-spacing:.2em;color:rgba(244,242,238,.3);text-transform:uppercase}
+
+  .empty{text-align:center;color:var(--muted);font-size:14px;line-height:1.7;padding:30px 10px}
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+    background:#fff;color:#0b0b0d;font-size:14px;font-weight:500;padding:12px 18px;border-radius:999px;
+    opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.4)
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion: reduce){ .media,.btn,.toast{transition:none} .loader{animation:none} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="eyebrow">Photo Booth · <span id="date"></span></div>
+    <h1>Your moment,<br><em>ready to keep.</em></h1>
+    <p class="sub">บันทึกรูปและวิดีโอของคุณเก็บไว้ได้เลย</p>
+  </header>
+
+  <div class="seg" role="tablist" id="seg">
+    <button role="tab" aria-selected="true" data-tab="photo">รูปภาพ</button>
+    <button role="tab" aria-selected="false" data-tab="video">วิดีโอ</button>
+  </div>
+
+  <section class="stage" id="stage">
+    <div class="loader" id="loader"></div>
+    <img class="media" id="photo" alt="Your photo booth strip">
+    <video class="media" id="video" playsinline muted loop autoplay preload="auto" hidden></video>
+    <div class="empty" id="novideo" hidden>ตัวอย่างวิดีโอเปิดในเบราว์เซอร์นี้ไม่ได้<br>แต่กด “บันทึกวิดีโอ” ด้านล่างได้ตามปกติ</div>
+    <div class="empty" id="empty" hidden>ไม่พบไฟล์ของคุณ<br>ลองสแกน QR ที่บูธอีกครั้งนะครับ</div>
+  </section>
+
+  <div class="actions">
+    <button class="btn btn-primary" id="dlPhoto">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      บันทึกรูป <span class="small">JPG</span>
+    </button>
+    <button class="btn btn-ghost" id="dlVideo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
+      บันทึกวิดีโอ <span class="small">MP4</span>
+    </button>
+  </div>
+
+  <p class="expire" id="expire" hidden>ลิงก์นี้ใช้ได้ชั่วคราว กรุณาบันทึกไฟล์ภายใน 1 ชั่วโมง</p>
+  <p class="hint" id="hint">iPhone: กด “บันทึก” แล้วเลือก <b>บันทึกภาพ / Save Video</b><br>ถ้าไม่ขึ้น ให้กดค้างที่รูปแล้วเลือก “เพิ่มไปยังรูปภาพ”</p>
+  <footer>Thank you for visiting</footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const q = new URLSearchParams(location.search);
+  let photoUrl = q.get('p') || '';
+  let videoUrl = q.get('v') || '';
+  if (q.get('demo')) {
+    photoUrl = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="900"><rect width="300" height="900" fill="#d9d4cc"/>' +
+      [12, 276, 540].map(y => '<rect x="12" y="' + y + '" width="276" height="250" fill="#2a2a2e"/>').join('') +
+      '<text x="150" y="860" font-family="Georgia" font-size="22" text-anchor="middle" fill="#2a2a2e">PHOTO BOOTH</text></svg>');
+  }
+  const $ = id => document.getElementById(id);
+  const photo = $('photo'), video = $('video'), loader = $('loader');
+  const id = (photoUrl.split('/').pop() || 'photo').replace(/\.[a-z0-9]+$/i, '');
+  $('date').textContent = new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
+
+  const showToast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); };
+
+  if (/tmpfiles\.org|uguu\.se/.test(photoUrl + videoUrl)) $('expire').hidden = false;
+
+  if (!photoUrl && !videoUrl) {
+    loader.remove(); photo.hidden = true; $('empty').hidden = false;
+    $('dlPhoto').disabled = true; $('dlVideo').disabled = true; $('seg').style.display = 'none';
+    return;
+  }
+  if (!videoUrl) { $('dlVideo').disabled = true; $('seg').style.display = 'none'; }
+  if (!photoUrl) { $('dlPhoto').disabled = true; }
+
+  photo.onload = () => { loader.style.display = 'none'; photo.classList.add('ready'); };
+  photo.onerror = () => { loader.style.display = 'none'; };
+  if (photoUrl) photo.src = photoUrl;
+  if (videoUrl) {
+    video.src = videoUrl;
+    video.addEventListener('loadeddata', () => video.classList.add('ready'));
+    video.addEventListener('error', () => { video.dataset.bad = '1'; if (!video.hidden) { video.hidden = true; $('novideo').hidden = false; } });
+  }
+
+  // tabs
+  $('seg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    [...$('seg').children].forEach(x => x.setAttribute('aria-selected', x === b));
+    const v = b.dataset.tab === 'video';
+    photo.hidden = v;
+    const bad = video.dataset.bad === '1';
+    video.hidden = !v || bad; $('novideo').hidden = !(v && bad);
+    if (v) { video.play().catch(() => {}); } else { video.pause(); }
+  });
+
+  // pre-fetch files so the save / share sheet opens instantly on tap
+  const blobs = {};
+  const prefetch = (key, url) => {
+    if (!url || url.startsWith('data:')) return;
+    blobs[key] = fetch(url, { mode: 'cors' }).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).catch(() => null);
+  };
+  prefetch('photo', photoUrl);
+  prefetch('video', videoUrl);
+
+  async function save(key, url, filename, mime) {
+    const blob = blobs[key] ? await blobs[key] : null;
+    if (blob) {
+      const file = new File([blob], filename, { type: mime });
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && /iphone|ipad|android/i.test(navigator.userAgent)) {
+        try { await navigator.share({ files: [file], title: 'Photo Booth' }); return; }
+        catch (e) { if (e.name === 'AbortError') return; }
+      }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      showToast('กำลังบันทึก…');
+      return;
+    }
+    // host does not allow direct fetch: open the file itself
+    window.open(url, '_blank') || (location.href = url);
+    showToast(key === 'photo' ? 'กดค้างที่รูปเพื่อบันทึก' : 'กดปุ่มแชร์เพื่อบันทึกวิดีโอ');
+  }
+  $('dlPhoto').onclick = () => save('photo', photoUrl, 'photobooth-' + id + '.jpg', 'image/jpeg');
+  $('dlVideo').onclick = () => save('video', videoUrl, 'photobooth-' + id + '.mp4', 'video/mp4');
+})();
+</script>
+</body>
+</html>
