@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d">
-<title>DRIPTY BOOTH · Your moment</title>
-<meta property="og:title" content="DRIPTY BOOTH">
-<meta property="og:description" content="บันทึกรูปและวิดีโอของคุณจาก DRIPTY BOOTH">
+<title>10man · Your moment</title>
+<meta property="og:title" content="10man">
+<meta property="og:description" content="บันทึกรูปและวิดีโอของคุณจาก 10man">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -21,58 +21,54 @@
   body{
     font-family:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
     min-height:100svh;-webkit-font-smoothing:antialiased;
-    background:
-      radial-gradient(120% 60% at 50% -10%, rgba(255,255,255,.08), transparent 60%),
-      var(--bg);
+    background:radial-gradient(120% 60% at 50% -10%, rgba(255,255,255,.08), transparent 60%), var(--bg);
   }
   .wrap{max-width:440px;margin:0 auto;padding:28px 20px calc(36px + env(safe-area-inset-bottom))}
   header{text-align:center;margin-bottom:22px}
   .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
-  h1{
-    font-family:"Instrument Serif",serif;font-weight:400;
-    font-size:40px;line-height:1.05;margin-top:10px;letter-spacing:-.01em
-  }
+  h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;line-height:1.05;margin-top:10px;letter-spacing:-.01em}
   h1 em{font-style:italic;color:var(--muted)}
   .sub{margin-top:10px;color:var(--muted);font-size:14px}
 
-  .seg{
-    display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 auto 16px;
-    background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;max-width:260px
-  }
-  .seg button{
-    appearance:none;border:0;background:transparent;color:var(--muted);
-    font:500 14px/1 inherit;font-family:inherit;padding:11px 0;border-radius:999px;cursor:pointer;
-    transition:background .25s,color .25s
-  }
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 auto 16px;
+    background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;max-width:260px}
+  .seg button{appearance:none;border:0;background:transparent;color:var(--muted);font:500 14px/1 inherit;font-family:inherit;
+    padding:11px 0;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
   .seg button[aria-selected="true"]{background:var(--white);color:var(--ink)}
 
-  .stage{
-    position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:18px;display:flex;justify-content:center;align-items:center;min-height:420px;overflow:hidden
-  }
-  .stage::before{
-    content:"";position:absolute;inset:-40%;
-    background:radial-gradient(closest-side, rgba(255,255,255,.07), transparent);
-    pointer-events:none
-  }
-  .media{
-    position:relative;display:block;max-width:100%;max-height:62svh;border-radius:10px;
+  .stage{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;display:flex;justify-content:center;align-items:center;height:min(62svh,560px);min-height:360px;overflow:hidden}
+  .stage::before{content:"";position:absolute;inset:-40%;background:radial-gradient(closest-side, rgba(255,255,255,.07), transparent);pointer-events:none}
+  .media{position:relative;display:block;max-width:100%;max-height:100%;border-radius:10px;object-fit:contain;
     box-shadow:0 30px 60px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.06);
-    opacity:0;transform:translateY(8px) scale(.985);transition:opacity .5s ease,transform .5s ease
-  }
+    opacity:0;transform:translateY(8px) scale(.985);transition:opacity .45s ease,transform .45s ease}
   .media.ready{opacity:1;transform:none}
   .media[hidden]{display:none}
-  .loader{position:absolute;width:28px;height:28px;border-radius:50%;
-    border:2px solid rgba(255,255,255,.15);border-top-color:#fff;animation:spin 1s linear infinite}
+  .badge{position:absolute;top:14px;left:14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);
+    padding:6px 10px;border-radius:999px;color:var(--text)}
+  .badge[hidden]{display:none}
+  .loader{position:absolute;width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.15);border-top-color:#fff;animation:spin 1s linear infinite}
+  .loader[hidden]{display:none}
   @keyframes spin{to{transform:rotate(360deg)}}
 
+  .picker{margin-top:14px}
+  .picker-label{font-size:12px;color:var(--muted);margin:0 2px 8px;display:flex;justify-content:space-between}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .thumb{appearance:none;border:0;background:var(--card);border-radius:14px;padding:0;cursor:pointer;position:relative;
+    aspect-ratio:1;overflow:hidden;outline:1px solid var(--line);transition:outline-color .2s, transform .15s}
+  .thumb:active{transform:scale(.97)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.55;transition:opacity .2s}
+  .thumb span{position:absolute;left:0;right:0;bottom:0;font-size:11px;padding:14px 4px 5px;color:#fff;
+    background:linear-gradient(transparent, rgba(0,0,0,.75));font-family:inherit}
+  .thumb[aria-pressed="true"]{outline:2px solid var(--white)}
+  .thumb[aria-pressed="true"] img{opacity:1}
+  .thumb[hidden]{display:none}
+
   .actions{display:grid;gap:10px;margin-top:18px}
-  .btn{
-    appearance:none;border:0;cursor:pointer;width:100%;
-    display:flex;align-items:center;justify-content:center;gap:10px;
-    font:600 16px/1 inherit;font-family:inherit;padding:18px 20px;border-radius:999px;
-    transition:transform .15s ease, opacity .2s, background .2s
-  }
+  .actions[hidden]{display:none}
+  .btn{appearance:none;border:0;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;
+    font:600 16px/1 inherit;font-family:inherit;padding:18px 20px;border-radius:999px;transition:transform .15s ease, opacity .2s}
   .btn:active{transform:scale(.98)}
   .btn svg{width:19px;height:19px;flex:none}
   .btn-primary{background:var(--white);color:var(--ink)}
@@ -81,30 +77,26 @@
   .btn .small{font-weight:400;opacity:.55;font-size:13px}
 
   .hint{margin-top:16px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.6}
-  .expire{
-    margin-top:14px;font-size:12.5px;text-align:center;color:#f4d9a6;
-    background:rgba(244,217,166,.08);border:1px solid rgba(244,217,166,.18);border-radius:14px;padding:10px 12px
-  }
+  .expire{margin-top:14px;font-size:12.5px;text-align:center;color:#f4d9a6;background:rgba(244,217,166,.08);
+    border:1px solid rgba(244,217,166,.18);border-radius:14px;padding:10px 12px}
   .expire[hidden]{display:none}
   footer{margin-top:28px;text-align:center;font-size:11px;letter-spacing:.2em;color:rgba(244,242,238,.3);text-transform:uppercase}
-
-  footer .brand{display:inline-block;margin-top:8px;font-size:13px;letter-spacing:.42em;color:rgba(244,242,238,.55);font-weight:600}
-  .empty{text-align:center;color:var(--muted);font-size:14px;line-height:1.7;padding:30px 10px}
-  .toast{
-    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+  footer .brand{display:inline-block;margin-top:8px;font-size:15px;letter-spacing:.36em;color:rgba(244,242,238,.6);font-weight:600}
+  .empty{position:relative;text-align:center;color:var(--muted);font-size:14px;line-height:1.7;padding:30px 10px}
+  .empty[hidden]{display:none}
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
     background:#fff;color:#0b0b0d;font-size:14px;font-weight:500;padding:12px 18px;border-radius:999px;
-    opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.4)
-  }
+    opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.4)}
   .toast.show{opacity:1;transform:translate(-50%,0)}
-  @media (prefers-reduced-motion: reduce){ .media,.btn,.toast{transition:none} .loader{animation:none} }
+  @media (prefers-reduced-motion: reduce){ .media,.btn,.toast,.thumb{transition:none} .loader{animation:none} }
 </style>
 </head>
 <body>
 <main class="wrap">
   <header>
-    <div class="eyebrow">DRIPTY BOOTH · <span id="date"></span></div>
+    <div class="eyebrow">10man · <span id="date"></span></div>
     <h1>Your moment,<br><em>ready to keep.</em></h1>
-    <p class="sub">บันทึกรูปและวิดีโอของคุณเก็บไว้ได้เลย</p>
+    <p class="sub">เลือกช็อตที่ชอบ แล้วบันทึกเก็บไว้ได้เลย</p>
   </header>
 
   <div class="seg" role="tablist" id="seg">
@@ -114,92 +106,160 @@
 
   <section class="stage" id="stage">
     <div class="loader" id="loader"></div>
-    <img class="media" id="photo" alt="Your DRIPTY BOOTH photo strip">
+    <span class="badge" id="badge" hidden></span>
+    <img class="media" id="view" alt="Your 10man photo">
     <video class="media" id="video" playsinline muted loop autoplay preload="auto" hidden></video>
-    <div class="empty" id="novideo" hidden>ตัวอย่างวิดีโอเปิดในเบราว์เซอร์นี้ไม่ได้<br>แต่กด “บันทึกวิดีโอ” ด้านล่างได้ตามปกติ</div>
+    <div class="empty" id="novideo" hidden>ยังไม่มีตัวอย่างวิดีโอ<br>แต่กด “บันทึกวิดีโอ” ด้านล่างได้ตามปกติ</div>
     <div class="empty" id="empty" hidden>ไม่พบไฟล์ของคุณ<br>ลองสแกน QR ที่บูธอีกครั้งนะครับ</div>
   </section>
 
-  <div class="actions">
-    <button class="btn btn-primary" id="dlPhoto">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-      บันทึกรูป <span class="small">JPG</span>
-    </button>
-    <button class="btn btn-ghost" id="dlVideo">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
-      บันทึกวิดีโอ <span class="small">MP4</span>
-    </button>
+  <!-- photo tab -->
+  <div id="photoPane">
+    <div class="picker" id="picker">
+      <div class="picker-label"><span>เลือกช็อต</span><span id="pickCount"></span></div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="dlPhoto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        <span id="dlPhotoLabel">บันทึกรูปนี้</span> <span class="small">JPG</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- video tab -->
+  <div id="videoPane" hidden>
+    <div class="actions">
+      <button class="btn btn-primary" id="dlVideo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
+        บันทึกวิดีโอ <span class="small">MP4</span>
+      </button>
+      <button class="btn btn-ghost" id="dlGif">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        บันทึกเป็นภาพเคลื่อนไหว <span class="small">GIF</span>
+      </button>
+    </div>
   </div>
 
   <p class="expire" id="expire" hidden>ลิงก์นี้ใช้ได้ชั่วคราว กรุณาบันทึกไฟล์ภายใน 1 ชั่วโมง</p>
-  <p class="hint" id="hint">iPhone: กด “บันทึก” แล้วเลือก <b>บันทึกภาพ / Save Video</b><br>ถ้าไม่ขึ้น ให้กดค้างที่รูปแล้วเลือก “เพิ่มไปยังรูปภาพ”</p>
-  <footer>Thank you for visiting<br><span class="brand">DRIPTY BOOTH</span></footer>
+  <p class="hint">iPhone: กด “บันทึก” แล้วเลือก <b>บันทึกภาพ / Save Video</b><br>ถ้าไม่ขึ้น ให้กดค้างที่รูปแล้วเลือก “เพิ่มไปยังรูปภาพ”</p>
+  <footer>Thank you for visiting<br><span class="brand">10man</span></footer>
 </main>
 <div class="toast" id="toast"></div>
 
 <script>
 (function () {
+  const CATBOX = 'https://files.catbox.moe/';
   const q = new URLSearchParams(location.search);
-  let photoUrl = q.get('p') || '';
-  let videoUrl = q.get('v') || '';
-  if (q.get('demo')) {
-    photoUrl = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="900"><rect width="300" height="900" fill="#d9d4cc"/>' +
-      [12, 276, 540].map(y => '<rect x="12" y="' + y + '" width="276" height="250" fill="#2a2a2e"/>').join('') +
-      '<text x="150" y="860" font-family="Georgia" font-size="22" text-anchor="middle" fill="#2a2a2e">DRIPTY BOOTH</text></svg>');
-  }
-  const $ = id => document.getElementById(id);
-  const photo = $('photo'), video = $('video'), loader = $('loader');
-  const id = (photoUrl.split('/').pop() || 'photo').replace(/\.[a-z0-9]+$/i, '');
-  $('date').textContent = new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
+  const expand = v => (v && v.startsWith('c:')) ? CATBOX + v.slice(2) : (v || '');
+  const data = {
+    strip: expand(q.get('p')),
+    shots: [expand(q.get('s1')), expand(q.get('s2')), expand(q.get('s3'))],
+    video: expand(q.get('v')),
+    gif: expand(q.get('g')),
+  };
 
+  if (q.get('demo')) {
+    const svg = (w, h, body) => 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '">' + body + '</svg>');
+    const tones = ['#3a3f4a', '#4a3a3f', '#3a4a40'];
+    data.strip = svg(300, 900, '<rect width="300" height="900" fill="#d9d4cc"/>' +
+      [12, 276, 540].map((y, i) => '<rect x="12" y="' + y + '" width="276" height="250" fill="' + tones[i] + '"/>').join('') +
+      '<text x="150" y="860" font-family="Georgia" font-size="26" text-anchor="middle" fill="#2a2a2e">10man</text>');
+    data.shots = tones.map((c, i) => svg(1280, 720, '<rect width="1280" height="720" fill="' + c + '"/><text x="640" y="380" font-family="Georgia" font-size="80" text-anchor="middle" fill="#fff">Shot ' + (i + 1) + '</text>'));
+    data.gif = data.strip;
+    data.video = 'demo.mp4';
+  }
+
+  const $ = id => document.getElementById(id);
+  const view = $('view'), video = $('video'), loader = $('loader'), badge = $('badge');
+  const baseId = ((data.strip || data.shots.find(Boolean) || 'photo').split('/').pop() || 'photo').replace(/\.[a-z0-9]+$/i, '').slice(0, 24);
+  $('date').textContent = new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
   const showToast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); };
 
-  if (/tmpfiles\.org|uguu\.se/.test(photoUrl + videoUrl)) $('expire').hidden = false;
+  const all = [data.strip, ...data.shots, data.video, data.gif].join(' ');
+  if (/tmpfiles\.org|uguu\.se/.test(all)) $('expire').hidden = false;
 
-  if (!photoUrl && !videoUrl) {
-    loader.remove(); photo.hidden = true; $('empty').hidden = false;
-    $('dlPhoto').disabled = true; $('dlVideo').disabled = true; $('seg').style.display = 'none';
+  // ---- photo options -------------------------------------------------
+  const options = [];
+  if (data.strip) options.push({ key: 'strip', label: 'ทั้งแถบ', url: data.strip, file: '10man-' + baseId + '-strip.jpg', btn: 'บันทึกทั้งแถบ' });
+  data.shots.forEach((u, i) => { if (u) options.push({ key: 's' + (i + 1), label: 'ช็อต ' + (i + 1), url: u, file: '10man-' + baseId + '-shot' + (i + 1) + '.jpg', btn: 'บันทึกช็อต ' + (i + 1) }); });
+
+  if (!options.length && !data.video && !data.gif) {
+    loader.hidden = true; view.hidden = true; $('empty').hidden = false;
+    $('seg').style.display = 'none'; $('photoPane').hidden = true;
     return;
   }
-  if (!videoUrl) { $('dlVideo').disabled = true; $('seg').style.display = 'none'; }
-  if (!photoUrl) { $('dlPhoto').disabled = true; }
+  if (!data.video && !data.gif) $('seg').style.display = 'none';
+  if (!options.length) { $('photoPane').hidden = true; }
 
-  photo.onload = () => { loader.style.display = 'none'; photo.classList.add('ready'); };
-  photo.onerror = () => { loader.style.display = 'none'; };
-  if (photoUrl) photo.src = photoUrl;
-  if (videoUrl) {
-    video.src = videoUrl;
-    video.addEventListener('loadeddata', () => video.classList.add('ready'));
-    video.addEventListener('error', () => { video.dataset.bad = '1'; if (!video.hidden) { video.hidden = true; $('novideo').hidden = false; } });
+  // file cache: fetch once, reuse for preview-independent saving / share sheet
+  const blobs = {};
+  const getBlob = url => {
+    if (!url || url.startsWith('data:') || url === 'demo.mp4') return Promise.resolve(null);
+    if (!blobs[url]) blobs[url] = fetch(url, { mode: 'cors' }).then(r => { if (!r.ok) throw 0; return r.blob(); }).catch(() => null);
+    return blobs[url];
+  };
+
+  function show(url, label) {
+    video.pause(); video.hidden = true; $('novideo').hidden = true;
+    view.hidden = false; view.classList.remove('ready'); loader.hidden = false;
+    badge.hidden = !label; badge.textContent = label || '';
+    view.onload = () => { loader.hidden = true; view.classList.add('ready'); };
+    view.onerror = () => { loader.hidden = true; };
+    view.src = url;
   }
 
-  // tabs
+  let current = options[0];
+  const thumbs = $('thumbs');
+  options.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'thumb'; b.setAttribute('aria-pressed', o === current);
+    b.innerHTML = '<img alt=""><span></span>';
+    b.querySelector('img').src = o.url; b.querySelector('span').textContent = o.label;
+    b.onclick = () => {
+      current = o;
+      [...thumbs.children].forEach(x => x.setAttribute('aria-pressed', x === b));
+      show(o.url, o.label); $('dlPhotoLabel').textContent = o.btn;
+      getBlob(o.url);
+    };
+    thumbs.appendChild(b);
+    getBlob(o.url);
+  });
+  if (options.length < 2) $('picker').hidden = true;
+  $('pickCount').textContent = options.length + ' แบบ';
+  if (current) { show(current.url, options.length > 1 ? current.label : ''); $('dlPhotoLabel').textContent = current.btn; }
+
+  // ---- video tab -----------------------------------------------------
+  function showVideo() {
+    badge.hidden = false; badge.textContent = 'Preview';
+    if (data.gif) { show(data.gif, 'Preview'); return; }
+    view.hidden = true; loader.hidden = true;
+    if (data.video && video.dataset.bad !== '1') {
+      video.hidden = false; video.src = video.src || data.video; video.play().catch(() => {});
+    } else { $('novideo').hidden = false; }
+  }
+  video.addEventListener('loadeddata', () => video.classList.add('ready'));
+  video.addEventListener('error', () => { video.dataset.bad = '1'; video.hidden = true; if (!$('videoPane').hidden) $('novideo').hidden = false; });
+  if (!data.video) $('dlVideo').hidden = true;
+  if (!data.gif) $('dlGif').hidden = true;
+  getBlob(data.video); getBlob(data.gif);
+
   $('seg').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     [...$('seg').children].forEach(x => x.setAttribute('aria-selected', x === b));
     const v = b.dataset.tab === 'video';
-    photo.hidden = v;
-    const bad = video.dataset.bad === '1';
-    video.hidden = !v || bad; $('novideo').hidden = !(v && bad);
-    if (v) { video.play().catch(() => {}); } else { video.pause(); }
+    $('photoPane').hidden = v || !options.length; $('videoPane').hidden = !v;
+    if (v) showVideo(); else if (current) show(current.url, options.length > 1 ? current.label : '');
   });
+  if (!options.length) { $('seg').children[1].click(); }
 
-  // pre-fetch files so the save / share sheet opens instantly on tap
-  const blobs = {};
-  const prefetch = (key, url) => {
-    if (!url || url.startsWith('data:')) return;
-    blobs[key] = fetch(url, { mode: 'cors' }).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).catch(() => null);
-  };
-  prefetch('photo', photoUrl);
-  prefetch('video', videoUrl);
-
-  async function save(key, url, filename, mime) {
-    const blob = blobs[key] ? await blobs[key] : null;
+  // ---- saving --------------------------------------------------------
+  async function save(url, filename, mime) {
+    const blob = await getBlob(url);
     if (blob) {
       const file = new File([blob], filename, { type: mime });
       if (navigator.canShare && navigator.canShare({ files: [file] }) && /iphone|ipad|android/i.test(navigator.userAgent)) {
-        try { await navigator.share({ files: [file], title: 'DRIPTY BOOTH' }); return; }
+        try { await navigator.share({ files: [file], title: '10man' }); return; }
         catch (e) { if (e.name === 'AbortError') return; }
       }
       const a = document.createElement('a');
@@ -209,12 +269,13 @@
       showToast('กำลังบันทึก…');
       return;
     }
-    // host does not allow direct fetch: open the file itself
+    if (url.startsWith('data:') || url === 'demo.mp4') { showToast('นี่คือหน้าตัวอย่าง'); return; }
     window.open(url, '_blank') || (location.href = url);
-    showToast(key === 'photo' ? 'กดค้างที่รูปเพื่อบันทึก' : 'กดปุ่มแชร์เพื่อบันทึกวิดีโอ');
+    showToast(mime.startsWith('video') ? 'กดปุ่มแชร์เพื่อบันทึกวิดีโอ' : 'กดค้างที่รูปเพื่อบันทึก');
   }
-  $('dlPhoto').onclick = () => save('photo', photoUrl, 'dripty-booth-' + id + '.jpg', 'image/jpeg');
-  $('dlVideo').onclick = () => save('video', videoUrl, 'dripty-booth-' + id + '.mp4', 'video/mp4');
+  $('dlPhoto').onclick = () => current && save(current.url, current.file, 'image/jpeg');
+  $('dlVideo').onclick = () => save(data.video, '10man-' + baseId + '.mp4', 'video/mp4');
+  $('dlGif').onclick = () => save(data.gif, '10man-' + baseId + '.gif', 'image/gif');
 })();
 </script>
 </body>
