@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d">
-<title>10man · Your moment</title>
-<meta property="og:title" content="10man">
-<meta property="og:description" content="บันทึกรูปและวิดีโอของคุณจาก 10man">
+<title>DRIPTY BOOTH · Your moment</title>
+<meta property="og:title" content="DRIPTY BOOTH">
+<meta property="og:description" content="บันทึกรูปและวิดีโอของคุณจาก DRIPTY BOOTH">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -107,7 +107,7 @@
 <body>
 <main class="wrap">
   <header>
-    <div class="eyebrow">10man · <span id="date"></span></div>
+    <div class="eyebrow">DRIPTY BOOTH · <span id="date"></span></div>
     <h1>Your moment,<br><em>ready to keep.</em></h1>
     <p class="sub">เลือกจังหวะที่ชอบ แล้วบันทึกเก็บไว้ได้เลย</p>
   </header>
@@ -120,7 +120,7 @@
   <section class="stage" id="stage">
     <div class="loader" id="loader"></div>
     <span class="badge" id="badge" hidden></span>
-    <img class="media" id="view" alt="Your 10man photo">
+    <img class="media" id="view" alt="Your DRIPTY BOOTH photo">
     <canvas class="media" id="frameView" hidden></canvas>
     <video class="media" id="video" playsinline muted loop autoplay preload="auto" hidden></video>
     <div class="empty" id="novideo" hidden>ยังไม่มีตัวอย่างวิดีโอ<br>แต่กด “บันทึกวิดีโอ” ด้านล่างได้ตามปกติ</div>
@@ -162,7 +162,7 @@
 
   <p class="expire" id="expire" hidden>ลิงก์นี้ใช้ได้ชั่วคราว กรุณาบันทึกไฟล์ภายใน 1 ชั่วโมง</p>
   <p class="hint">iPhone: กด “บันทึก” แล้วเลือก <b>บันทึกภาพ / Save Video</b><br>ถ้าไม่ขึ้น ให้กดค้างที่รูปแล้วเลือก “เพิ่มไปยังรูปภาพ”</p>
-  <footer>Thank you for visiting<br><span class="brand">10man</span></footer>
+  <footer>Thank you for visiting<br><span class="brand">DRIPTY BOOTH</span></footer>
 </main>
 <div class="toast" id="toast"></div>
 
@@ -187,7 +187,7 @@
     const tones = ['#3a3f4a', '#4a3a3f', '#3a4a40'];
     data.strip = svg(300, 900, '<rect width="300" height="900" fill="#d9d4cc"/>' +
       [12, 276, 540].map((y, i) => '<rect x="12" y="' + y + '" width="276" height="250" fill="' + tones[i] + '"/>').join('') +
-      '<text x="150" y="860" font-family="Georgia" font-size="26" text-anchor="middle" fill="#2a2a2e">10man</text>');
+      '<text x="150" y="860" font-family="Georgia" font-size="26" text-anchor="middle" fill="#2a2a2e">DRIPTY BOOTH</text>');
     data.shots = tones.map((c, i) => svg(1280, 720, '<rect width="1280" height="720" fill="' + c + '"/><text x="640" y="380" font-family="Georgia" font-size="80" text-anchor="middle" fill="#fff">Shot ' + (i + 1) + '</text>'));
     data.gif = data.strip;
     data.video = 'demo.mp4';
@@ -216,7 +216,7 @@
     if (!url) continue;
     const tag = i === 0 ? 'strip' : 'shot' + i;
     options.push({ key: tag, label: labels[i], url, sprite: !!sprite,
-      file: '10man-' + baseId + '-' + tag, btn: i === 0 ? 'บันทึกทั้งแถบ' : 'บันทึก' + labels[i] });
+      file: 'dripty-booth-' + baseId + '-' + tag, btn: i === 0 ? 'บันทึกทั้งแถบ' : 'บันทึก' + labels[i] });
   }
 
   // show only the full strip (shot picker removed)
@@ -381,7 +381,7 @@
   async function saveBlob(blob, filename, mime) {
     const file = new File([blob], filename, { type: mime });
     if (navigator.canShare && navigator.canShare({ files: [file] }) && /iphone|ipad|android/i.test(navigator.userAgent)) {
-      try { await navigator.share({ files: [file], title: '10man' }); return; }
+      try { await navigator.share({ files: [file], title: 'DRIPTY BOOTH' }); return; }
       catch (e) { if (e.name === 'AbortError') return; }
     }
     const a = document.createElement('a');
@@ -398,8 +398,8 @@
     showToast(mime.startsWith('video') ? 'กดปุ่มแชร์เพื่อบันทึกวิดีโอ' : 'กดค้างที่รูปเพื่อบันทึก');
   }
   $('dlPhoto').onclick = savePhoto;
-  $('dlVideo').onclick = () => save(data.video, '10man-' + baseId + '.mp4', 'video/mp4');
-  $('dlGif').onclick = () => save(data.gif, '10man-' + baseId + '.gif', 'image/gif');
+  $('dlVideo').onclick = () => save(data.video, 'dripty-booth-' + baseId + '.mp4', 'video/mp4');
+  $('dlGif').onclick = () => save(data.gif, 'dripty-booth-' + baseId + '.gif', 'image/gif');
 })();
 </script>
 </body>
