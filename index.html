@@ -54,9 +54,9 @@
     height: min(64dvh, 700px);
     aspect-ratio: var(--ar);
     max-width: 86vw;
-    background: var(--paper);
-    padding: 9px 9px 30px;             /* print border, thicker at the bottom */
-    border-radius: 3px;
+    background: #1c1013;
+    padding: 0;
+    border-radius: 2px;
     box-shadow: 0 0 0 1px rgba(0,0,0,.2), 0 30px 60px -20px rgba(202, 44, 63, .55);
     transform: rotate(-4deg);
     position: relative;
@@ -74,14 +74,15 @@
   .strip { z-index: 1; }
   .strip video {
     width: 100%; height: 100%; display: block;
-    object-fit: contain; background: #e9e2d6;
+    object-fit: contain; background: transparent;
   }
   .strip .stamp {
+    display: none;
     position: absolute; left: 0; right: 0; bottom: 7px;
     text-align: center; font-size: 11px; color: #8a7d70; letter-spacing: .04em;
   }
   .wait {
-    position: absolute; inset: 9px 9px 30px; display: grid; place-items: center;
+    position: absolute; inset: 0; display: grid; place-items: center;
     color: #8a7d70; font-size: 14px; text-align: center; padding: 12px; line-height: 1.6;
   }
   .wait i {
