@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#b8233a">
+<meta name="theme-color" content="#ca2c3f">
 <title>Dripity Booth</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,20 +12,18 @@
   :root {
     --booth: #ca2c3f;     /* the booth's own red (select page bg) */
     --booth-deep: #8e1526;
-    --dot: #b8233a;
     --paper: #fbf7f0;
-    --ink: #1a0b0e;
+    --ink: #120a0b;
     --sun: #ffd23f;       /* yellow from the BG prints */
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { background: var(--booth); }
+  html { background: var(--ink); }
   body {
     min-height: 100dvh;
     color: var(--paper);
     font-family: "IBM Plex Sans Thai", system-ui, sans-serif;
     background:
-      radial-gradient(circle at 1px 1px, var(--dot) 1.6px, transparent 2.2px) 0 0 / 9px 9px,
-      var(--booth);
+      radial-gradient(120% 60% at 50% 38%, #2a0d12 0%, var(--ink) 70%);
     display: flex; flex-direction: column; align-items: center;
     overflow-x: hidden;
   }
@@ -34,7 +32,7 @@
   .top {
     width: 100%; position: relative;
     padding: calc(18px + env(safe-area-inset-top)) 20px 0;
-    background: var(--booth-deep);
+    background: var(--booth);
     text-align: center;
   }
   .top svg { position: absolute; left: 0; top: 100%; width: 100%; height: 46px; display: block; }
@@ -59,7 +57,7 @@
     background: var(--paper);
     padding: 9px 9px 30px;             /* print border, thicker at the bottom */
     border-radius: 3px;
-    box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 28px 50px -18px rgba(60, 0, 10, .75);
+    box-shadow: 0 0 0 1px rgba(0,0,0,.2), 0 30px 60px -20px rgba(202, 44, 63, .55);
     transform: rotate(-4deg);
     position: relative;
   }
@@ -97,14 +95,14 @@
   /* ---------- actions ---------- */
   .actions {
     width: 100%; max-width: 340px;
-    margin-top: 40px;
+    margin-top: 18px;
     padding-bottom: calc(26px + env(safe-area-inset-bottom));
     display: flex; flex-direction: column; align-items: center; gap: 14px;
   }
   .save {
     appearance: none; border: 0; cursor: pointer;
     width: 100%; padding: 17px 22px; border-radius: 999px;
-    background: var(--ink); color: var(--paper);
+    background: var(--booth); color: var(--paper);
     font: 600 17px/1 "IBM Plex Sans Thai", sans-serif;
     display: flex; align-items: center; justify-content: center; gap: 10px;
     box-shadow: 0 4px 0 var(--booth-deep);
@@ -114,6 +112,12 @@
   .save:disabled { opacity: .55; cursor: default; }
   .save:focus-visible, .open:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
   .open { color: var(--paper); font-size: 14px; text-underline-offset: 4px; opacity: .9; }
+  .line {
+    position: relative; z-index: 2;
+    margin-top: 38px; text-align: center;
+    font-size: 15px; line-height: 1.6; color: rgba(251,247,240,.78);
+  }
+  .line b { color: var(--paper); font-weight: 600; }
   .hint { font-size: 13px; line-height: 1.6; text-align: center; color: rgba(251,247,240,.85); min-height: 1.6em; }
 
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -133,7 +137,7 @@
 <header class="top">
   <img class="logo" src="https://cqcnwogdcizahdotornv.supabase.co/storage/v1/object/public/web/logo.png" alt="Dripity Booth" width="104" height="104">
   <svg viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#8e1526" d="M0 0H400V8C392 8 390 14 389 22C388 31 384 34 380 34C376 34 373 30 372 22C371 13 368 9 360 9C348 9 347 16 346 13C345 9 340 8 330 8C318 8 316 12 315 20C314 38 309 44 303 44C297 44 293 38 292 22C291 12 289 9 281 9C268 9 262 10 258 12C254 14 252 18 250 18C247 18 246 9 236 9C224 9 222 13 221 18C220 26 217 29 213 29C209 29 206 25 205 18C204 11 200 8 190 8C176 8 170 10 167 16C164 22 163 40 156 40C149 40 147 26 146 18C145 11 141 8 132 8C120 8 116 11 114 15C112 19 110 21 107 21C104 21 103 17 101 13C99 9 95 8 86 8C74 8 71 12 70 20C69 30 66 35 61 35C56 35 53 30 52 22C51 13 48 9 38 9C26 9 22 12 20 18C18 24 16 26 13 26C10 26 8 22 7 17C6 11 4 8 0 8Z"/>
+    <path fill="#ca2c3f" d="M0 0H400V8C392 8 390 14 389 22C388 31 384 34 380 34C376 34 373 30 372 22C371 13 368 9 360 9C348 9 347 16 346 13C345 9 340 8 330 8C318 8 316 12 315 20C314 38 309 44 303 44C297 44 293 38 292 22C291 12 289 9 281 9C268 9 262 10 258 12C254 14 252 18 250 18C247 18 246 9 236 9C224 9 222 13 221 18C220 26 217 29 213 29C209 29 206 25 205 18C204 11 200 8 190 8C176 8 170 10 167 16C164 22 163 40 156 40C149 40 147 26 146 18C145 11 141 8 132 8C120 8 116 11 114 15C112 19 110 21 107 21C104 21 103 17 101 13C99 9 95 8 86 8C74 8 71 12 70 20C69 30 66 35 61 35C56 35 53 30 52 22C51 13 48 9 38 9C26 9 22 12 20 18C18 24 16 26 13 26C10 26 8 22 7 17C6 11 4 8 0 8Z"/>
   </svg>
 </header>
 
@@ -147,6 +151,8 @@
     <div class="wait" id="wait"><div><i></i>กำลังโหลดวิดีโอ</div></div>
     <div class="stamp" id="stamp"></div>
   </div>
+
+  <p class="line"><b>ช็อตนี้กำลังไหล</b><br>เก็บไว้ก่อนมันจะหายไป</p>
 
   <div class="actions">
     <button class="save" id="save" disabled>
