@@ -148,7 +148,7 @@
     <img data-src="https://cqcnwogdcizahdotornv.supabase.co/storage/v1/object/public/web/fx6.webp" alt="">
   </div>
   <div class="strip" id="strip">
-    <video id="vid" muted playsinline loop autoplay preload="auto"></video>
+    <video id="vid" muted playsinline loop autoplay preload="auto" disablepictureinpicture></video>
     <div class="wait" id="wait"><div><i></i>กำลังโหลดวิดีโอ</div></div>
     <div class="stamp" id="stamp"></div>
   </div>
@@ -205,6 +205,15 @@
     vid.addEventListener("error", () => {
       wait.innerHTML = "<div>โหลดวิดีโอไม่สำเร็จ<br>เช็กอินเทอร์เน็ต แล้วรีเฟรชหน้านี้</div>";
     });
+    // seamless loop: jump back just before the end so phones never show a black frame
+    const EDGE = 0.12;
+    const wrap = () => { if (vid.duration && vid.currentTime > vid.duration - EDGE) vid.currentTime = 0.001; };
+    if ("requestVideoFrameCallback" in vid) {
+      const tick = () => { wrap(); vid.requestVideoFrameCallback(tick); };
+      vid.requestVideoFrameCallback(tick);
+    } else {
+      vid.addEventListener("timeupdate", wrap);
+    }
     vid.play().catch(() => {});
     document.addEventListener("touchstart", () => vid.play().catch(() => {}), { once: true });
 
