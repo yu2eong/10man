@@ -3,403 +3,218 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#c9283c">
-<title>DRIPTY BOOTH · Your moment</title>
-<meta property="og:title" content="DRIPTY BOOTH">
-<meta property="og:description" content="บันทึกรูปและวิดีโอของคุณจาก DRIPTY BOOTH">
+<meta name="theme-color" content="#0b0708">
+<title>DRIPITY BOOTH</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --red:#c9283c; --red2:#a81d30; --ink:#120709; --cream:#fff6ec;
-    --card:rgba(18,4,7,.28); --line:rgba(255,255,255,.16);
-    --text:#fff; --muted:rgba(255,255,255,.74); --white:#ffffff;
-    --radius:26px;
+  :root {
+    --red: #ca2c3f;
+    --red-hot: #ff3b52;
+    --ink: #0b0708;
+    --paper: #f6efe6;
+    --muted: rgba(246, 239, 230, .62);
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{background:var(--red)}
-  body{
-    font-family:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);
-    min-height:100svh;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-    background:var(--red);
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    min-height: 100dvh;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Prompt", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    overflow-x: hidden;
   }
-  .wrap{max-width:440px;margin:0 auto;padding:22px 18px calc(32px + env(safe-area-inset-bottom))}
-  header{text-align:center;margin-bottom:20px}
-  .logo{display:block;width:120px;height:120px;margin:0 auto}
-  h1{font-family:"Archivo Black","IBM Plex Sans Thai",sans-serif;font-weight:400;font-size:28px;line-height:1.1;margin-top:16px;text-transform:uppercase}
-  .sub{margin-top:8px;color:var(--muted);font-size:14.5px}
-
-  .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;margin:0 auto 14px;
-    background:rgba(0,0,0,.2);border-radius:999px;max-width:270px}
-  .seg button{appearance:none;border:0;background:transparent;color:var(--muted);font:600 14px/1 inherit;font-family:inherit;
-    padding:11px 0;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
-  .seg button[aria-selected="true"]{background:var(--white);color:var(--ink)}
-
-  .stage{position:relative;background:rgba(0,0,0,.14);border-radius:18px;
-    padding:20px;display:flex;justify-content:center;align-items:center;height:min(62svh,560px);min-height:360px;overflow:hidden}
-  .media{position:relative;display:block;max-width:100%;max-height:100%;border-radius:8px;object-fit:contain;
-    opacity:0;transition:opacity .3s ease}
-  .media.ready{opacity:1}
-  .media[hidden]{display:none}
-  .badge{position:absolute;top:14px;left:14px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-    background:var(--ink);padding:6px 10px;border-radius:999px;color:#fff;z-index:2}
-  .badge[hidden]{display:none}
-  .loader{position:absolute;width:30px;height:30px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:spin 1s linear infinite}
-  .loader[hidden]{display:none}
-  @keyframes spin{to{transform:rotate(360deg)}}
-
-  .picker{margin-top:14px}
-  .picker-label{font-size:12px;color:var(--muted);margin:0 2px 8px;display:flex;justify-content:space-between}
-  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  .thumb{appearance:none;border:0;background:var(--card);border-radius:14px;padding:0;cursor:pointer;position:relative;
-    aspect-ratio:1;overflow:hidden;outline:1px solid var(--line);transition:outline-color .2s, transform .15s}
-  .thumb:active{transform:scale(.97)}
-  .thumb span{position:absolute;left:0;right:0;bottom:0;font-size:11px;padding:14px 4px 5px;color:#fff;
-    background:linear-gradient(transparent, rgba(0,0,0,.75));font-family:inherit}
-  .thumb[aria-pressed="true"]{outline:2px solid var(--white)}
-  .thumb[hidden]{display:none}
-
-  canvas.media{background:#000}
-  .timeline{margin-top:16px;background:rgba(0,0,0,.14);border-radius:18px;padding:12px 12px 8px}
-  .tl-head{font-size:12.5px;font-weight:600;color:#fff;margin:0 2px 10px;display:flex;justify-content:space-between;align-items:center}
-  .tl-head #tlPos{color:var(--muted);font-weight:400}
-  .tl-play{appearance:none;border:0;background:#fff;color:var(--ink);font:600 12px/1 inherit;font-family:inherit;
-    padding:7px 12px;border-radius:999px;cursor:pointer}
-  .frames{display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x mandatory;padding:3px 3px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .frames::-webkit-scrollbar{display:none}
-  .frame{flex:0 0 auto;height:68px;border-radius:8px;overflow:hidden;outline:1px solid var(--line);cursor:pointer;
-    scroll-snap-align:center;opacity:.5;transition:opacity .2s, outline-color .2s, transform .2s;background:#000;padding:0;border:0}
-  .frame canvas{display:block;height:100%;width:auto}
-  .frame[aria-pressed="true"]{opacity:1;outline:2px solid var(--white)}
-  .scrub{width:100%;margin-top:4px;accent-color:#fff}
-
-  .actions{display:grid;gap:10px;margin-top:18px}
-  .actions[hidden]{display:none}
-  .btn{appearance:none;border:0;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;
-    font:700 16.5px/1 inherit;font-family:inherit;padding:19px 20px;border-radius:999px;transition:opacity .2s}
-  .btn:active{opacity:.8}
-  .btn svg{width:20px;height:20px;flex:none}
-  .btn-primary{background:var(--ink);color:#fff}
-  .btn-ghost{background:#fff;color:var(--ink)}
-  .btn[disabled]{opacity:.35;pointer-events:none}
-  .btn .small{font-weight:500;opacity:.6;font-size:13px}
-
-  .hint{margin-top:18px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.65}
-  .hint b{color:#fff}
-  .expire{margin-top:14px;font-size:12.5px;text-align:center;color:#fff;background:rgba(0,0,0,.25);
-    border:1px dashed rgba(255,255,255,.4);border-radius:14px;padding:10px 12px}
-  .expire[hidden]{display:none}
-  footer{margin-top:30px;text-align:center;font-size:10.5px;letter-spacing:.24em;color:rgba(255,255,255,.6);text-transform:uppercase}
-  footer img{display:block;width:46px;height:46px;margin:0 auto 8px;opacity:.95}
-  footer .brand{display:inline-block;margin-top:6px;font-family:"Archivo Black",sans-serif;font-size:16px;letter-spacing:.12em;color:#fff}
-  .empty{position:relative;text-align:center;color:var(--muted);font-size:14px;line-height:1.7;padding:30px 10px}
-  .empty[hidden]{display:none}
-  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
-    background:var(--ink);color:#fff;font-size:14px;font-weight:500;padding:12px 18px;border-radius:999px;
-    opacity:0;transition:.3s;pointer-events:none;white-space:nowrap}
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-  @media (prefers-reduced-motion: reduce){ .media,.btn,.toast,.thumb{transition:none;animation:none} .loader{animation:none} }
+  /* blurred copy of the video as ambient light */
+  .ambient {
+    position: fixed; inset: -10%;
+    width: 120%; height: 120%; object-fit: cover;
+    filter: blur(60px) saturate(1.4) brightness(.45);
+    z-index: -2; opacity: 0; transition: opacity 1.2s ease;
+  }
+  .ambient.on { opacity: 1; }
+  .grain {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .09;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  header {
+    width: 100%; max-width: 520px;
+    padding: calc(22px + env(safe-area-inset-top)) 22px 14px;
+    display: flex; align-items: baseline; justify-content: space-between;
+  }
+  .brand {
+    font-family: "Anton", sans-serif; letter-spacing: .04em;
+    font-size: 30px; line-height: 1;
+  }
+  .brand span { color: var(--red-hot); }
+  .tag {
+    font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted);
+  }
+  main {
+    width: 100%; max-width: 520px; padding: 6px 22px 0;
+    display: flex; flex-direction: column; align-items: center; gap: 22px; flex: 1;
+  }
+  .stage {
+    position: relative; width: 100%;
+    border-radius: 22px; overflow: hidden;
+    background: #160d0f;
+    box-shadow: 0 30px 80px -20px rgba(202, 44, 63, .55), 0 0 0 1px rgba(255,255,255,.07);
+    aspect-ratio: 9 / 16; max-height: 68dvh;
+    display: grid; place-items: center;
+    transform: translateY(14px); opacity: 0;
+    animation: rise .9s cubic-bezier(.2,.8,.2,1) .15s forwards;
+  }
+  .stage video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+  .loader { position: absolute; display: grid; gap: 14px; place-items: center; color: var(--muted); font-size: 14px; }
+  .ring {
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 3px solid rgba(255,255,255,.12); border-top-color: var(--red-hot);
+    animation: spin 1s linear infinite;
+  }
+  .live {
+    position: absolute; top: 14px; left: 14px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 12px 6px 10px; border-radius: 99px;
+    background: rgba(11,7,8,.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    font-size: 11px; letter-spacing: .18em; font-weight: 600;
+    opacity: 0; transition: opacity .6s;
+  }
+  .live.on { opacity: 1; }
+  .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--red-hot); animation: breathe 1.8s ease-in-out infinite; }
+  h1 { font-family: "Anton", sans-serif; font-weight: 400; font-size: 34px; letter-spacing: .02em; text-align: center; line-height: 1.05; }
+  h1 em { font-style: normal; color: var(--red-hot); }
+  .sub { color: var(--muted); text-align: center; font-size: 14px; margin-top: -12px; }
+  .actions { width: 100%; display: grid; gap: 10px; padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+  button, .btn {
+    appearance: none; border: 0; cursor: pointer; width: 100%;
+    font: 600 16px/1 "Prompt", sans-serif; text-decoration: none; text-align: center;
+    padding: 18px 20px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: transform .15s ease, filter .2s ease;
+  }
+  button:active, .btn:active { transform: scale(.97); }
+  .primary {
+    color: #fff;
+    background: linear-gradient(135deg, var(--red-hot), var(--red));
+    box-shadow: 0 12px 30px -10px rgba(255, 59, 82, .7);
+  }
+  .primary[disabled] { filter: grayscale(.6) brightness(.8); cursor: default; }
+  .ghost { color: var(--paper); background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+  .hint { font-size: 12.5px; color: var(--muted); text-align: center; line-height: 1.55; min-height: 1.2em; }
+  footer { font-size: 11px; letter-spacing: .2em; color: rgba(246,239,230,.35); padding: 0 0 calc(16px + env(safe-area-inset-bottom)); text-transform: uppercase; }
+  .err { padding: 30px; text-align: center; color: var(--muted); line-height: 1.6; font-size: 14px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes rise { to { transform: none; opacity: 1; } }
+  @keyframes breathe { 0%,100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1); } }
 </style>
 </head>
 <body>
-<main class="wrap">
-  <header>
-    <img class="logo" id="logo" src="https://files.catbox.moe/02v6mp.png" alt="DRIPTY BOOTH">
-    <h1>Your moment,<br>ready to keep</h1>
-    <p class="sub">เลือกจังหวะที่ชอบ แล้วบันทึกเก็บไว้ได้เลย</p>
-  </header>
+<video class="ambient" id="ambient" muted playsinline loop preload="auto"></video>
+<div class="grain"></div>
 
-  <div class="seg" role="tablist" id="seg">
-    <button role="tab" aria-selected="true" data-tab="photo">รูปภาพ</button>
-    <button role="tab" aria-selected="false" data-tab="video">วิดีโอ</button>
+<header>
+  <div class="brand">DRIPITY<span>.</span>BOOTH</div>
+  <div class="tag" id="date"></div>
+</header>
+
+<main>
+  <div class="stage">
+    <video id="vid" muted playsinline loop autoplay preload="auto"></video>
+    <div class="loader" id="loader"><div class="ring"></div><div>กำลังโหลดวิดีโอ…</div></div>
+    <div class="live" id="live"><i></i>LOOP</div>
   </div>
 
-  <section class="stage" id="stage">
-    <div class="loader" id="loader"></div>
-    <span class="badge" id="badge" hidden></span>
-    <img class="media" id="view" alt="Your DRIPTY BOOTH photo">
-    <canvas class="media" id="frameView" hidden></canvas>
-    <video class="media" id="video" playsinline muted loop autoplay preload="auto" hidden></video>
-    <div class="empty" id="novideo" hidden>ยังไม่มีตัวอย่างวิดีโอ<br>แต่กด “บันทึกวิดีโอ” ด้านล่างได้ตามปกติ</div>
-    <div class="empty" id="empty" hidden>ไม่พบไฟล์ของคุณ<br>ลองสแกน QR ที่บูธอีกครั้งนะครับ</div>
-  </section>
-
-  <!-- photo tab -->
-  <div id="photoPane">
-    <div class="picker" id="picker">
-      <div class="picker-label"><span>เลือกช็อต</span><span id="pickCount"></span></div>
-      <div class="thumbs" id="thumbs"></div>
-    </div>
-    <div class="timeline" id="timeline" hidden>
-      <div class="tl-head"><span>เลือกจังหวะที่ชอบ <span id="tlPos"></span></span><button class="tl-play" id="tlPlay" type="button">▶ เล่น</button></div>
-      <div class="frames" id="frames"></div>
-      <input class="scrub" id="scrub" type="range" min="0" max="7" step="1" value="0" aria-label="เลือกจังหวะ">
-    </div>
-    <div class="actions">
-      <button class="btn btn-primary" id="dlPhoto">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        <span id="dlPhotoLabel">บันทึกรูปนี้</span> <span class="small">JPG</span>
-      </button>
-    </div>
+  <div>
+    <h1>Your <em>drip</em> moment</h1>
   </div>
+  <p class="sub">เซฟเก็บไว้ หรือแชร์ให้เพื่อนได้เลย</p>
 
-  <!-- video tab -->
-  <div id="videoPane" hidden>
-    <div class="actions">
-      <button class="btn btn-primary" id="dlVideo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
-        บันทึกวิดีโอ <span class="small">MP4</span>
-      </button>
-      <button class="btn btn-ghost" id="dlGif">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        บันทึกเป็นภาพเคลื่อนไหว <span class="small">GIF</span>
-      </button>
-    </div>
+  <div class="actions">
+    <button class="primary" id="save" disabled>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      <span id="saveTxt">Save video</span>
+    </button>
+    <a class="btn ghost" id="open" target="_blank" rel="noopener">เปิดวิดีโอในแท็บใหม่</a>
+    <p class="hint" id="hint"></p>
   </div>
-
-  <p class="expire" id="expire" hidden>ลิงก์นี้ใช้ได้ชั่วคราว กรุณาบันทึกไฟล์ภายใน 1 ชั่วโมง</p>
-  <p class="hint">iPhone: กด “บันทึก” แล้วเลือก <b>บันทึกภาพ / Save Video</b><br>ถ้าไม่ขึ้น ให้กดค้างที่รูปแล้วเลือก “เพิ่มไปยังรูปภาพ”</p>
-  <footer><img id="flogo" alt="">Thank you for visiting<br><span class="brand">DRIPTY BOOTH</span></footer>
 </main>
-<div class="toast" id="toast"></div>
+<footer>made with touchdesigner</footer>
 
 <script>
-(function () {
-  const CATBOX = 'https://files.catbox.moe/';
+  // ---- where the booth uploads videos (filled in at deploy time) ----
+  const STORAGE_BASE = "https://cqcnwogdcizahdotornv.supabase.co/storage/v1/object/public/booth/";
+
   const q = new URLSearchParams(location.search);
-  const expand = v => (v && v.startsWith('c:')) ? CATBOX + v.slice(2) : (v || '');
-  const data = {
-    strip: expand(q.get('p')),
-    shots: [expand(q.get('s1')), expand(q.get('s2')), expand(q.get('s3'))],
-    video: expand(q.get('v')),
-    gif: expand(q.get('g')),
-    sprites: [expand(q.get('t0')), expand(q.get('t1')), expand(q.get('t2')), expand(q.get('t3'))],
-  };
-  const N = Math.max(1, parseInt(q.get('n') || '8', 10));
-  const COLS = Math.max(1, parseInt(q.get('c') || '4', 10));
-  const ROWS = Math.ceil(N / COLS);
+  let v = q.get("v") || "";
+  const src = /^https?:\/\//.test(v) ? v : (v ? STORAGE_BASE + v : "");
+  const fileName = "dripity-" + (v.split("/").pop() || "video.mp4");
 
-  if (q.get('demo')) {
-    const svg = (w, h, body) => 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '">' + body + '</svg>');
-    const tones = ['#3a3f4a', '#4a3a3f', '#3a4a40'];
-    data.strip = svg(300, 900, '<rect width="300" height="900" fill="#d9d4cc"/>' +
-      [12, 276, 540].map((y, i) => '<rect x="12" y="' + y + '" width="276" height="250" fill="' + tones[i] + '"/>').join('') +
-      '<text x="150" y="860" font-family="Georgia" font-size="26" text-anchor="middle" fill="#2a2a2e">DRIPTY BOOTH</text>');
-    data.shots = tones.map((c, i) => svg(1280, 720, '<rect width="1280" height="720" fill="' + c + '"/><text x="640" y="380" font-family="Georgia" font-size="80" text-anchor="middle" fill="#fff">Shot ' + (i + 1) + '</text>'));
-    data.gif = data.strip;
-    data.video = 'demo.mp4';
-    const sheet = (fw, fh, draw) => svg(fw * 4, fh * 2, Array.from({ length: 8 }, (_, k) => {
-      const x = (k % 4) * fw, y = Math.floor(k / 4) * fh; return draw(x, y, k); }).join(''));
-    data.sprites[0] = sheet(300, 900, (x, y, k) => '<rect x="' + x + '" y="' + y + '" width="300" height="900" fill="#d9d4cc"/>' +
-      [12, 276, 540].map((yy, i) => '<rect x="' + (x + 12) + '" y="' + (y + yy) + '" width="276" height="250" fill="' + tones[i] + '"/><circle cx="' + (x + 40 + k * 28) + '" cy="' + (y + yy + 125) + '" r="22" fill="#fff"/>').join(''));
-    [1, 2, 3].forEach(i => { data.sprites[i] = sheet(640, 360, (x, y, k) => '<rect x="' + x + '" y="' + y + '" width="640" height="360" fill="' + tones[i - 1] + '"/><circle cx="' + (x + 60 + k * 70) + '" cy="' + (y + 180) + '" r="40" fill="#fff"/><text x="' + (x + 320) + '" y="' + (y + 60) + '" font-family="Georgia" font-size="40" text-anchor="middle" fill="#fff">Shot ' + i + '</text>'); });
+  const vid = document.getElementById("vid");
+  const amb = document.getElementById("ambient");
+  const loader = document.getElementById("loader");
+  const live = document.getElementById("live");
+  const save = document.getElementById("save");
+  const saveTxt = document.getElementById("saveTxt");
+  const hint = document.getElementById("hint");
+  const openBtn = document.getElementById("open");
+
+  document.getElementById("date").textContent =
+    new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  let blob = null;
+
+  if (!src) {
+    loader.innerHTML = '<div class="err">ไม่พบวิดีโอ<br>ลองสแกน QR ที่บูธอีกครั้งนะ</div>';
+    openBtn.style.display = "none";
+  } else {
+    vid.src = src;
+    amb.src = src;
+    openBtn.href = src;
+    vid.addEventListener("playing", () => {
+      loader.style.display = "none";
+      live.classList.add("on");
+      amb.play().then(() => amb.classList.add("on")).catch(() => {});
+    }, { once: true });
+    vid.addEventListener("error", () => {
+      loader.innerHTML = '<div class="err">โหลดวิดีโอไม่ได้<br>เช็กอินเทอร์เน็ตแล้วรีเฟรชอีกครั้ง</div>';
+    });
+    // some browsers need a nudge for autoplay
+    vid.play().catch(() => {});
+    document.addEventListener("touchstart", () => vid.play().catch(() => {}), { once: true });
+
+    // fetch the file in the background so Save is instant
+    fetch(src).then(r => { if (!r.ok) throw 0; return r.blob(); })
+      .then(b => { blob = b; save.disabled = false; })
+      .catch(() => { save.disabled = false; });
   }
 
-  const $ = id => document.getElementById(id);
-  $('flogo').src = $('logo').src;
-  { const l = document.createElement('link'); l.rel = 'icon'; l.href = $('logo').src; document.head.appendChild(l); }
-  const view = $('view'), video = $('video'), loader = $('loader'), badge = $('badge');
-  const baseId = ((data.strip || data.shots.find(Boolean) || 'photo').split('/').pop() || 'photo').replace(/\.[a-z0-9]+$/i, '').slice(0, 24);
-  const showToast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); };
-
-  const all = [data.strip, ...data.shots, data.video, data.gif].join(' ');
-  if (/tmpfiles\.org|uguu\.se/.test(all)) $('expire').hidden = false;
-
-  // ---- photo options -------------------------------------------------
-  const options = [];
-  const labels = ['ทั้งแถบ', 'ช็อต 1', 'ช็อต 2', 'ช็อต 3'];
-  const singles = [data.strip, data.shots[0], data.shots[1], data.shots[2]];
-  for (let i = 0; i < 4; i++) {
-    const sprite = data.sprites[i], url = sprite || singles[i];
-    if (!url) continue;
-    const tag = i === 0 ? 'strip' : 'shot' + i;
-    options.push({ key: tag, label: labels[i], url, sprite: !!sprite,
-      file: 'dripty-booth-' + baseId + '-' + tag, btn: i === 0 ? 'บันทึกทั้งแถบ' : 'บันทึก' + labels[i] });
-  }
-
-  // show only the full strip (shot picker removed)
-  options.splice(1);
-  if (options[0]) options[0].btn = 'บันทึกรูปนี้';
-
-  if (!options.length && !data.video && !data.gif) {
-    loader.hidden = true; view.hidden = true; $('empty').hidden = false;
-    $('seg').style.display = 'none'; $('photoPane').hidden = true;
-    return;
-  }
-  if (!data.video && !data.gif) $('seg').style.display = 'none';
-  if (!options.length) { $('photoPane').hidden = true; }
-
-  // file cache: fetch once, reuse for preview-independent saving / share sheet
-  const blobs = {};
-  const getBlob = url => {
-    if (!url || url === 'demo.mp4') return Promise.resolve(null);
-    if (!blobs[url]) blobs[url] = fetch(url, { mode: 'cors' }).then(r => { if (!r.ok) throw 0; return r.blob(); }).catch(() => null);
-    return blobs[url];
-  };
-
-  function show(url, label, onFail) {
-    stopPlay && stopPlay(); frameView.hidden = true;
-    video.pause(); video.hidden = true; $('novideo').hidden = true;
-    view.hidden = false; view.classList.remove('ready'); loader.hidden = false;
-    badge.hidden = !label; badge.textContent = label || '';
-    view.onload = () => { loader.hidden = true; view.classList.add('ready'); };
-    view.onerror = () => { loader.hidden = true; view.hidden = true; if (onFail) onFail(); };
-    view.src = url;
-    // animated GIFs draw while they download, so show them right away
-    if (/\.gif($|\?)/i.test(url)) view.classList.add('ready');
-  }
-
-  // ---- images / sprites ----------------------------------------------
-  const imgCache = {};
-  function loadImage(url) {
-    if (!imgCache[url]) imgCache[url] = (async () => {
-      const blob = await getBlob(url);
-      const img = new Image();
-      if (blob) img.src = URL.createObjectURL(blob); else { img.crossOrigin = 'anonymous'; img.src = url; }
-      await img.decode();
-      return img;
-    })();
-    return imgCache[url];
-  }
-  function frameRect(img, o, k) {
-    if (!o.sprite) return [0, 0, img.naturalWidth, img.naturalHeight];
-    const fw = img.naturalWidth / COLS, fh = img.naturalHeight / ROWS;
-    return [(k % COLS) * fw, Math.floor(k / COLS) * fh, fw, fh];
-  }
-  function drawFrame(canvas, img, o, k, maxH) {
-    const [sx, sy, sw, sh] = frameRect(img, o, k);
-    const scale = maxH ? Math.min(1, maxH / sh) : 1;
-    canvas.width = Math.round(sw * scale); canvas.height = Math.round(sh * scale);
-    canvas.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
-  }
-
-  const frameView = $('frameView');
-  let current = options[0], frameIdx = 0, playing = null;
-
-  async function showOption(o) {
-    stopPlay();
-    video.pause(); video.hidden = true; $('novideo').hidden = true;
-    view.hidden = true; frameView.hidden = false; frameView.classList.remove('ready'); loader.hidden = false;
-    badge.hidden = options.length < 2; badge.textContent = o.label;
-    $('dlPhotoLabel').textContent = o.btn;
-    $('timeline').hidden = !o.sprite;
-    let img;
-    try { img = await loadImage(o.url); } catch (e) { loader.hidden = true; return; }
-    if (current !== o) return;
-    loader.hidden = true;
-    if (o.sprite) { buildTimeline(o, img); frameIdx = Math.min(frameIdx, N - 1); }
-    renderFrame(o, img);
-  }
-  function renderFrame(o, img) {
-    drawFrame(frameView, img, o, o.sprite ? frameIdx : 0);
-    frameView.classList.add('ready');
-    if (o.sprite) {
-      [...$('frames').children].forEach((b, k) => b.setAttribute('aria-pressed', k === frameIdx));
-      $('scrub').value = frameIdx; $('tlPos').textContent = '· ' + (frameIdx + 1) + '/' + N;
-      const sel = $('frames').children[frameIdx]; if (sel) sel.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  save.addEventListener("click", async () => {
+    if (!blob) { window.open(src, "_blank"); return; }
+    const file = new File([blob], fileName, { type: "video/mp4" });
+    // mobile: share sheet -> "Save Video" (iOS) / save to gallery (Android)
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file] });
+        hint.textContent = "";
+        return;
+      } catch (e) {
+        if (e.name === "AbortError") return;
+      }
     }
-  }
-  function buildTimeline(o, img) {
-    const box = $('frames'); box.innerHTML = '';
-    $('scrub').max = N - 1;
-    for (let k = 0; k < N; k++) {
-      const b = document.createElement('button'); b.className = 'frame'; b.type = 'button';
-      b.setAttribute('aria-label', 'จังหวะ ' + (k + 1));
-      const c = document.createElement('canvas'); drawFrame(c, img, o, k, 128); b.appendChild(c);
-      b.onclick = () => { stopPlay(); frameIdx = k; renderFrame(o, img); };
-      box.appendChild(b);
-    }
-  }
-  async function pickFrame(k) { frameIdx = k; const img = await loadImage(current.url); renderFrame(current, img); }
-  $('scrub').addEventListener('input', e => { stopPlay(); pickFrame(+e.target.value); });
-  function stopPlay() { if (playing) { clearInterval(playing); playing = null; $('tlPlay').textContent = '▶ เล่น'; } }
-  $('tlPlay').onclick = () => {
-    if (playing) return stopPlay();
-    $('tlPlay').textContent = '❚❚ หยุด';
-    playing = setInterval(() => pickFrame((frameIdx + 1) % N), 180);
-  };
-
-  const thumbs = $('thumbs');
-  options.forEach(o => {
-    const b = document.createElement('button');
-    b.className = 'thumb'; b.setAttribute('aria-pressed', o === current);
-    b.innerHTML = '<canvas style="width:100%;height:100%;object-fit:cover;display:block"></canvas><span></span>';
-    b.querySelector('span').textContent = o.label;
-    loadImage(o.url).then(img => { const c = b.querySelector('canvas'); drawFrame(c, img, o, 0, 160); c.style.opacity = ''; }).catch(() => {});
-    b.onclick = () => {
-      current = o;
-      [...thumbs.children].forEach(x => x.setAttribute('aria-pressed', x === b));
-      showOption(o);
-    };
-    thumbs.appendChild(b);
-  });
-  $('picker').hidden = true;
-  $('pickCount').textContent = options.length + ' แบบ';
-  if (current) showOption(current);
-
-  async function savePhoto() {
-    if (!current) return;
-    const o = current;
-    let blob = null;
-    try {
-      const img = await loadImage(o.url);
-      const c = document.createElement('canvas'); drawFrame(c, img, o, o.sprite ? frameIdx : 0);
-      blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.93));
-    } catch (e) { blob = null; }
-    const name = o.file + (o.sprite ? '-' + (frameIdx + 1) : '') + '.jpg';
-    if (blob) return saveBlob(blob, name, 'image/jpeg');
-    return save(o.url, name, 'image/jpeg');
-  }
-
-  // ---- video tab -----------------------------------------------------
-  function showVideo() {
-    badge.hidden = false; badge.textContent = 'Preview';
-    if (data.gif && !showVideo.gifBad) { show(data.gif, 'Preview', () => { showVideo.gifBad = true; showVideo(); }); return; }
-    view.hidden = true; frameView.hidden = true; loader.hidden = true;
-    if (data.video && video.dataset.bad !== '1') {
-      video.hidden = false; video.src = video.src || data.video; video.play().catch(() => {});
-    } else { $('novideo').hidden = false; }
-  }
-  video.addEventListener('loadeddata', () => video.classList.add('ready'));
-  video.addEventListener('error', () => { video.dataset.bad = '1'; video.hidden = true; if (!$('videoPane').hidden) $('novideo').hidden = false; });
-  if (!data.video) $('dlVideo').hidden = true;
-  if (!data.gif) $('dlGif').hidden = true;
-  getBlob(data.video); getBlob(data.gif);
-
-  $('seg').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    [...$('seg').children].forEach(x => x.setAttribute('aria-selected', x === b));
-    const v = b.dataset.tab === 'video';
-    $('photoPane').hidden = v || !options.length; $('videoPane').hidden = !v;
-    if (v) { showVideo(); } else if (current) { showOption(current); }
-  });
-  if (!options.length) { $('seg').children[1].click(); }
-
-  // ---- saving --------------------------------------------------------
-  async function saveBlob(blob, filename, mime) {
-    const file = new File([blob], filename, { type: mime });
-    if (navigator.canShare && navigator.canShare({ files: [file] }) && /iphone|ipad|android/i.test(navigator.userAgent)) {
-      try { await navigator.share({ files: [file], title: 'DRIPTY BOOTH' }); return; }
-      catch (e) { if (e.name === 'AbortError') return; }
-    }
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = filename;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = fileName;
     document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    showToast('กำลังบันทึก…');
-  }
-  async function save(url, filename, mime) {
-    const blob = await getBlob(url);
-    if (blob) return saveBlob(blob, filename, mime);
-    if (url.startsWith('data:') || url === 'demo.mp4') { showToast('นี่คือหน้าตัวอย่าง'); return; }
-    window.open(url, '_blank') || (location.href = url);
-    showToast(mime.startsWith('video') ? 'กดปุ่มแชร์เพื่อบันทึกวิดีโอ' : 'กดค้างที่รูปเพื่อบันทึก');
-  }
-  $('dlPhoto').onclick = savePhoto;
-  $('dlVideo').onclick = () => save(data.video, 'dripty-booth-' + baseId + '.mp4', 'video/mp4');
-  $('dlGif').onclick = () => save(data.gif, 'dripty-booth-' + baseId + '.gif', 'image/gif');
-})();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    saveTxt.textContent = "Saved ✓";
+    if (isIOS) hint.textContent = "ถ้าไม่เห็นในรูปภาพ ให้กด “เปิดวิดีโอในแท็บใหม่” แล้วกดแชร์ → Save Video";
+  });
+
+  if (isIOS) hint.textContent = "กด Save video → เลือก “Save Video” เพื่อเก็บลงคลังรูปภาพ";
 </script>
 </body>
 </html>
