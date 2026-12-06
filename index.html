@@ -65,12 +65,13 @@
   }
   .fx {
     position: absolute; left: 50%; top: 96px; transform: translateX(-50%);
-    width: min(100vw, 520px); height: min(64dvh, 700px);
+    width: min(92vw, 440px); height: min(64dvh, 700px);
     pointer-events: none; z-index: 0;
     display: flex; flex-direction: column; justify-content: space-between;
   }
   .fx img { width: 100%; height: auto; opacity: 0; transition: opacity .8s ease; }
-  .fx img.on { opacity: 1; }
+  .actions { position: relative; z-index: 2; }
+  .fx img.on { opacity: .92; }
   .fx img:last-child { transform: scaleX(-1); }
   .strip { z-index: 1; }
   .strip video {
